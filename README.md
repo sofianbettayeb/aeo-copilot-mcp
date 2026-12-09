@@ -8,6 +8,14 @@ AI search engines are eating into traditional search traffic. When someone asks 
 
 [AEO Copilot](https://aeo-copilot.com) runs prompts against 4 engines of your choice out of ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews, and records whether your brand got mentioned, where it ranked, how it was described, and which competitors showed up instead. This MCP server puts that data inside your AI assistant.
 
+## New in 2.3.0
+
+Nothing changes in how you set it up or which tools you get.
+
+- **Tool labels:** every tool has a readable title and says whether it only reads data or changes it, so your MCP client can ask before a tool edits, deletes or starts a run.
+- **Clearer errors:** a failed call returns the API's own message in one sentence, and says when AEO Copilot can't be reached or had a server error.
+- **Shared tools:** the tools now live in their own module (`aeo-copilot-mcp/tools`), ready for a remote, OAuth-based connector.
+
 ## New in 2.2.0
 
 Your agent can now manage the settings behind a run and read your connected data, without opening the dashboard.

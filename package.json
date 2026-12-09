@@ -1,6 +1,6 @@
 {
   "name": "aeo-copilot-mcp",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "MCP server for AEO Copilot — track your brand's AI visibility across ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews",
   "type": "module",
   "bin": {
@@ -35,8 +35,8 @@
   "author": "AEO Copilot",
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.10.2",
-    "zod": "^3.24.2"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
@@ -45,5 +45,16 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "exports": {
+    "./tools": {
+      "types": "./dist/tools.d.ts",
+      "default": "./dist/tools.js"
+    },
+    "./api": {
+      "types": "./dist/api.d.ts",
+      "default": "./dist/api.js"
+    },
+    "./package.json": "./package.json"
   }
 }
