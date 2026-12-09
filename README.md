@@ -8,6 +8,10 @@ AI search engines are eating into traditional search traffic. When someone asks 
 
 [AEO Copilot](https://aeo-copilot.com) runs prompts against 4 engines of your choice out of ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews, and records whether your brand got mentioned, where it ranked, how it was described, and which competitors showed up instead. This MCP server puts that data inside your AI assistant.
 
+## New in 2.4.0
+
+- `update_brand`: edit a brand's name, website, industry, description, products or competitors. Only the fields you send change; lists replace the saved list.
+
 ## New in 2.3.0
 
 Nothing changes in how you set it up or which tools you get.
@@ -60,6 +64,7 @@ On 1.x, `get_recommendations` returns a 404. `npx aeo-copilot-mcp` picks up 2.0.
 | `set_brand_facts` | Save the brand facts answers are checked against, then re-check the latest answers |
 | `check_reputation` | Re-check the latest answers against the saved brand facts |
 | `create_brand` | Create a new brand (subject to your plan's brand limit) |
+| `update_brand` | Edit a brand's name, website, industry, description, products or competitors |
 | `create_topic` | Create a topic cluster for a brand, optionally with a search location (country, region, city) its prompts run from |
 | `update_topic` | Rename a topic, change its description, pages or keywords, or set, change or clear its search location |
 | `delete_topic` | Delete a topic; its prompts and results are kept, ungrouped |
@@ -244,6 +249,12 @@ Moves: triage → accepted or dismissed; accepted → done or triage; done → a
 POST /api/v1/brands
 ```
 Create a new brand. Body: `name` (required), `website`, `industry`, `products[]`, `competitors[]`. Returns 402 if you've hit your plan's brand limit.
+
+### `update_brand`
+```
+PATCH /api/v1/brands/:id   { "competitors": ["Rival A", "Rival B"] }
+```
+Edit a brand. Body: any of `name`, `website`, `industry`, `description`, `products[]`, `competitors[]`. Only the fields sent change; lists replace the saved list (trimmed, duplicates dropped). Mode can't be changed. Needs editor access.
 
 ### `create_topic`
 ```
