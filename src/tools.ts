@@ -30,6 +30,7 @@ const TOOL_META = {
   list_actions: { title: "List actions", annotations: READ },
   update_action: { title: "Move an action", annotations: WRITE },
   create_brand: { title: "Create brand", annotations: WRITE },
+  update_brand: { title: "Edit brand", annotations: WRITE },
   create_topic: { title: "Create topic", annotations: WRITE },
   add_prompts: { title: "Add prompts", annotations: WRITE },
   update_prompt: { title: "Edit prompt", annotations: WRITE },
@@ -341,6 +342,29 @@ export function registerTools(server: McpServer, apiFetch: ApiFetch): void {
         body: { name, website, industry, products, competitors },
       });
       return text(data);
+    }
+  );
+
+  // ── Tool: update_brand ────────────────────────────────────────────────────────
+
+  tool(
+    "update_brand",
+    "Edit an existing brand: name, website, industry, description, products or competitors. Only the fields you pass change. `products` and `competitors` replace the saved list, so send the full list you want (list_brands shows the current one); pass [] to clear it. Mode can't be changed. Needs editor access to the brand.",
+    {
+      brandId: z.string().describe("The brand UUID from list_brands"),
+      name: z.string().min(1).optional().describe("Brand name"),
+      website: z.string().url().optional().describe("Brand website URL (e.g. https://example.com)"),
+      industry: z.string().nullable().optional().describe("Industry or vertical (null clears it)"),
+      description: z.string().nullable().optional().describe("Short description of the brand (null clears it)"),
+      products: z.array(z.string()).optional().describe("Full list of products or services; replaces the saved list"),
+      competitors: z.array(z.string()).optional().describe("Full list of competitor names; replaces the saved list"),
+    },
+    async ({ brandId, ...fields }) => {
+      const body = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
+      if (Object.keys(body).length === 0) {
+        throw new Error("Pass at least one field to change: name, website, industry, description, products or competitors.");
+      }
+      return text(await apiFetch(`/api/v1/brands/${brandId}`, { method: "PATCH", body }));
     }
   );
 
