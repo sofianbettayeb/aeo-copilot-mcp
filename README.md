@@ -103,27 +103,43 @@ On 1.x, `get_recommendations` returns a 404. `npx aeo-copilot-mcp` picks up 2.0.
 
 ## Setup
 
-### 1. Get your API key
+You need an AEO Copilot account on a paid plan (Startup, Freelancer or Agency). Free accounts can connect, but every tool answers with an upgrade message.
 
-1. Log in to [aeo-copilot.com](https://aeo-copilot.com)
-2. Go to **Settings → API**
-3. Click **Create API key**
-4. Copy the key — it starts with `aeo_`
+There are 2 ways to connect. Both give the same tools.
 
-Keep it somewhere safe; you won't be able to see the full key again after closing the dialog.
+| | Remote connector (recommended) | Local server (npm) |
+|---|---|---|
+| Sign-in | Your AEO Copilot login, approved in the browser | An API key you create |
+| Address | `https://aeo-copilot.com/mcp` | Runs on your machine with `npx` |
+| Works in | Claude (web, desktop, mobile), Claude Code, any MCP client with OAuth | Claude Code, Claude Desktop, any MCP client that starts local servers |
 
-### 2. Add to Claude Code
+### Remote connector: Claude (web, desktop and mobile)
+
+1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it **AEO Copilot** and enter `https://aeo-copilot.com/mcp`. Leave the advanced OAuth fields empty: Claude registers itself.
+3. Click **Connect**. A tab opens on aeo-copilot.com: sign in if asked, then click **Allow**.
+4. In a new chat, ask: "List my AEO Copilot brands."
+
+On a Team or Enterprise plan, only an owner of the organization can add custom connectors.
+
+### Remote connector: Claude Code
+
+```bash
+claude mcp add --transport http aeo-copilot https://aeo-copilot.com/mcp
+```
+
+Then type `/mcp` in Claude Code, select **aeo-copilot**, choose **Authenticate** and approve in the browser.
+
+### Local server with an API key
+
+1. Log in to [aeo-copilot.com](https://aeo-copilot.com), go to **Settings → API**, click **Create API key** and copy the key. It starts with `aeo_` and is shown only once.
+2. Claude Code:
 
 ```bash
 claude mcp add aeo-copilot -e AEO_COPILOT_API_KEY=aeo_your_key_here -- npx aeo-copilot-mcp
 ```
 
-### 3. Add to Claude Desktop
-
-Edit `claude_desktop_config.json`:
-
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+3. Claude Desktop: edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then restart Claude Desktop.
 
 ```json
 {
@@ -139,7 +155,23 @@ Edit `claude_desktop_config.json`:
 }
 ```
 
-Restart Claude Desktop after saving.
+### Permissions, data and disconnecting
+
+- A connected assistant can do what the AEO Copilot API allows on your plan: read your brands, topics, prompts and results, and, when you ask, create or change them or start a tracking run. Runs count toward your plan like runs you start in the app. Tools that change data are marked as such, so Claude asks before using them.
+- AEO Copilot receives only the tool requests the assistant sends. It never receives your conversation, the assistant's memory or your files. Details: [privacy policy](https://aeo-copilot.com/privacy).
+- To disconnect the remote connector, open **Settings → API** on aeo-copilot.com and click **Disconnect** next to the app under **Connected apps**. Access stops immediately. To stop the local server, revoke its API key on the same page.
+
+### Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| "MCP access is available on the Startup, Freelancer, and Agency plans" | Upgrade at [aeo-copilot.com/account/billing](https://aeo-copilot.com/account/billing), then try again. Nothing needs reconnecting. |
+| "Access token is invalid, expired or revoked" | The connection was disconnected or unused for 30 days. Reconnect: in Claude, open the connector and click **Connect**; in Claude Code, `/mcp` then **Authenticate**. |
+| "This connection request expired or was already answered" | The approval page was open for more than 10 minutes. Start the connection again from your app. |
+| "Add custom connector" is greyed out in Claude | Your organization's settings block custom connectors. Ask an owner, or use Claude Code or the local server. |
+| "Invalid or revoked API key" (local server) | Create a new key in **Settings → API** and update `AEO_COPILOT_API_KEY`. |
+
+Anything else: [hello@aeo-copilot.com](mailto:hello@aeo-copilot.com).
 
 ## What you can ask
 
