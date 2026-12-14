@@ -8,6 +8,10 @@ AI search engines are eating into traditional search traffic. When someone asks 
 
 [AEO Copilot](https://aeo-copilot.com) runs prompts against 4 engines of your choice out of ChatGPT, Claude, Perplexity, Gemini, and Google AI Overviews, and records whether your brand got mentioned, where it ranked, how it was described, and which competitors showed up instead. This MCP server puts that data inside your AI assistant.
 
+## New in 2.4.1
+
+- Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.sofianbettayeb/aeo-copilot-mcp`. No change to the tools.
+
 ## New in 2.4.0
 
 - `update_brand`: edit a brand's name, website, industry, description, products or competitors. Only the fields you send change; lists replace the saved list.
