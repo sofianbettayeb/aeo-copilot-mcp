@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sofianbettayeb/aeo-copilot-mcp",
+  "title": "AEO Copilot",
+  "description": "See how ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews answer about your brand.",
+  "websiteUrl": "https://aeo-copilot.com",
+  "icons": [
+    {
+      "src": "https://aeo-copilot.com/logo.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/sofianbettayeb/aeo-copilot-mcp",
+    "source": "github"
+  },
+  "version": "2.4.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "aeo-copilot-mcp",
+      "version": "2.4.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AEO_COPILOT_API_KEY",
+          "description": "Your AEO Copilot API key (Settings → API in the app)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aeo-copilot.com/mcp"
+    }
+  ]
+}
